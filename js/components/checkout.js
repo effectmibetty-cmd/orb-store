@@ -48,10 +48,17 @@ export function initCheckout() {
     const single = summary.lines.length === 1;
 
     if (CONFIG.PAYMENT_MODE === 'demo') { window.location.href = 'thanks.html'; return; }
-    if (single && summary.lines[0].qty === 1) { window.location.href = summary.lines[0].product.pay; return; }
+    // Grow לא יכול לחייב משלוח לפי סכום, ולכן בוחרים דף תשלום עם או בלי משלוח לפי סכום ההזמנה
+    const free = summary.freeShipping;
+    const allPage = free && CONFIG.ALL_PRODUCTS_PAY_FREE ? CONFIG.ALL_PRODUCTS_PAY_FREE : CONFIG.ALL_PRODUCTS_PAY;
+    if (single && summary.lines[0].qty === 1) {
+      const p = summary.lines[0].product;
+      window.location.href = p.bundle && free && CONFIG.KIT_PAY_FREE ? CONFIG.KIT_PAY_FREE : p.pay;
+      return;
+    }
 
     needsCoupon = summary.lines.length > 1;
-    target = single ? summary.lines[0].product.pay : CONFIG.ALL_PRODUCTS_PAY;
+    target = single && !free ? summary.lines[0].product.pay : allPage;
 
     body.innerHTML = `
       <h2 id="pay-dialog-title">עוד צעד קטן לתשלום</h2>
