@@ -1,0 +1,38 @@
+/**
+ * config.js — כל ההגדרות העסקיות במקום אחד.
+ * כאן משנים מחירי משלוח, קוד קופון, קישורי תשלום ופרטי קשר.
+ * מחירי המוצרים עצמם נמצאים ב-data/products.json.
+ * אין כאן סיסמאות או מפתחות: קישורי התשלום של Grow ציבוריים מטבעם.
+ */
+export const CONFIG = {
+  // ---- שם ופרטי עסק ----
+  OWNER_NAME: 'בטי בתיה אדרי',
+  BUSINESS_NAME: 'המרכז הרוחני לשיטת אור בי בע״מ',
+  BUSINESS_ID: '517078341',
+  BUSINESS_ADDRESS: 'משה לוי, ראשון לציון',
+  BUSINESS_EMAIL: 'effect.mi.betty@gmail.com',
+
+  // ---- משלוח והנחה ----
+  FREE_SHIPPING_FROM: 349,   // ₪, מעל סכום זה משלוח חינם (אחרי הנחות)
+  SHIPPING_FEE: 30,          // ₪, משלוח עם שליח עד הבית
+  SHIPPING_DAYS: 5,          // ימי עסקים
+  UPSELL_DISCOUNT: 0.2,      // 20% על מוצרים נוספים (מוצג רק בעגלה)
+
+  // ---- תשלום (Grow) ----
+  // "grow" = מעבר לדף התשלום של Grow. "demo" = דילוג לעמוד התודה, לבדיקות בלבד.
+  PAYMENT_MODE: 'grow',
+  COUPON_CODE: 'בטי',        // הקופון מוגדר ב-Grow, כאן רק מוצג ללקוחה
+  ALL_PRODUCTS_PAY: 'https://pay.grow.link/da5d16a83c29e0c28ef285696203ec79-MzIxMDk2OQ',
+
+  // ---- יצירת קשר ----
+  INSTAGRAM_URL: 'https://www.instagram.com/betty_orb17/',
+  WHATSAPP_NUMBER: '972546060063',
+  WHATSAPP_TEXT: 'היי, אני פונה אליכן לגבי הזמנה באתר',
+
+  // ---- מפתחות אחסון מקומי (בדפדפן בלבד) ----
+  KEYS: { cart: 'orb_cart_v2', order: 'orb_order_v2', consent: 'orb_consent_v1' },
+};
+
+/** קישור ווצאפ מוכן */
+export const whatsappUrl = () =>
+  `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(CONFIG.WHATSAPP_TEXT)}`;

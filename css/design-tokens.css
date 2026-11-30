@@ -1,0 +1,52 @@
+/* ==========================================================
+   design-tokens.css — מקור האמת היחיד לצבעים, פונטים וריווחים.
+   כל קובץ CSS אחר משתמש רק במשתנים מכאן. לשינוי מראה: משנים כאן.
+   ========================================================== */
+
+/* פונטים מאוחסנים אצלנו (לא נטענים מ-Google, מטעמי פרטיות). רישיון: SIL OFL, ראו CREDITS.md */
+@font-face{font-family:'Heebo';font-weight:100 900;font-display:swap;
+  src:url('../fonts/heebo-hebrew.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:100 900;font-display:swap;
+  src:url('../fonts/heebo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300 900;font-display:swap;
+  src:url('../fonts/frank-hebrew.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300 900;font-display:swap;
+  src:url('../fonts/frank-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* ---- צבעים ---- */
+  --c-cream:#FFF8F4;        /* רקע ראשי */
+  --c-blush:#FDE3EB;        /* רקע ורוד בהיר */
+  --c-peach:#FFE9DC;
+  --c-mint:#CBEBE2;         /* מהכריכה של הספר */
+  --c-white:#FFFFFF;
+  --c-ink:#2B1B24;          /* טקסט ראשי (ניגודיות 15:1 מול שמנת) */
+  --c-ink-soft:#5E4853;     /* טקסט משני (ניגודיות 7:1) */
+  --c-rose:#B8305F;         /* צבע פעולה: כפתורים וקישורים (5.8:1 מול לבן) */
+  --c-rose-deep:#8F1F4B;    /* מצב hover */
+  --c-rose-bright:#EE5F8C;  /* קישוט בלבד, לא לטקסט */
+  --c-gold:#8A6416;         /* זהב לטקסט (5.4:1) */
+  --c-gold-bright:#C99A3C;  /* זהב לקישוט בלבד */
+  --c-gold-soft:#F3DDA4;
+  --c-line:#E9C9D3;
+  --c-ok:#136B47;
+  --c-focus:#2B1B24;
+
+  /* ---- פונטים ---- */
+  --font-display:'Frank Ruhl Libre','David Libre',Georgia,serif;
+  --font-body:'Heebo','Arial Hebrew',Arial,sans-serif;
+
+  /* ---- סולם טיפוגרפיה ---- */
+  --fs-sm:.9rem; --fs-base:1.0625rem; --fs-md:1.25rem;
+  --fs-lg:clamp(1.5rem,3vw,2rem); --fs-xl:clamp(2rem,4.6vw,3.2rem); --fs-hero:clamp(2.5rem,6vw,4.4rem);
+
+  /* ---- ריווח ---- */
+  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem; --sp-6:2rem; --sp-7:3rem; --sp-8:5rem;
+
+  /* ---- צורות והצללות ---- */
+  --radius-s:10px; --radius-m:18px; --radius-l:28px; --radius-pill:999px;
+  --shadow-soft:0 8px 30px -14px rgba(60,20,40,.35);
+  --shadow-lift:0 22px 50px -18px rgba(143,31,75,.45);
+  --maxw:1160px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}

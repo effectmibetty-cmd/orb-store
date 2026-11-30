@@ -1,0 +1,51 @@
+/* ==========================================================
+   base.css — איפוס, טיפוגרפיה, נגישות כללית, כפתורים ופריסה.
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);font-size:var(--fs-base);line-height:1.7;color:var(--c-ink);background:var(--c-cream);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;margin:0 0 var(--sp-3);text-wrap:balance}
+h1{font-size:var(--fs-hero);font-weight:900}
+h2{font-size:var(--fs-xl);font-weight:800}
+h3{font-size:var(--fs-lg);font-weight:700}
+p{margin:0 0 var(--sp-4)}
+a{color:var(--c-rose)}
+a:hover{color:var(--c-rose-deep)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+ul{margin:0;padding:0}
+
+/* ---- נגישות: פוקוס גלוי תמיד, דילוג לתוכן, טקסט לקוראי מסך ---- */
+:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-100px;right:var(--sp-4);z-index:300;background:var(--c-ink);color:#fff;padding:var(--sp-3) var(--sp-5);border-radius:var(--radius-s);font-weight:700;text-decoration:none}
+.skip-link:focus{top:var(--sp-3)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---- פריסה ---- */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--sp-5)}
+.section{padding-block:var(--sp-8)}
+.section--tight{padding-block:var(--sp-7)}
+.section-head{max-width:680px;margin:0 auto var(--sp-7);text-align:center}
+.eyebrow{display:block;color:var(--c-gold);font-weight:800;letter-spacing:.08em;font-size:var(--fs-sm);margin-bottom:var(--sp-2)}
+.lead{font-size:var(--fs-md);color:var(--c-ink-soft)}
+.grad-text{color:var(--c-rose)}
+
+/* ---- כפתורים ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:48px;padding:.85rem 1.8rem;border-radius:var(--radius-pill);font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary{background:var(--c-rose);color:#fff;box-shadow:var(--shadow-soft)}
+.btn--primary:hover{background:var(--c-rose-deep);color:#fff;box-shadow:var(--shadow-lift)}
+.btn--ghost{background:#fff;color:var(--c-rose);border-color:var(--c-rose)}
+.btn--ghost:hover{background:var(--c-blush);color:var(--c-rose-deep)}
+.btn--gold{background:linear-gradient(110deg,#E4C26E,#F3DDA4);color:var(--c-ink);box-shadow:var(--shadow-soft)}
+.btn--block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.link-btn{color:var(--c-rose);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- הופעה הדרגתית בגלילה (תמיד גלוי אם אין JS או אם יש reduced-motion) ---- */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
