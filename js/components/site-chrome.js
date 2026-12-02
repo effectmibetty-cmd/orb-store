@@ -20,8 +20,8 @@ export function renderChrome({ home = false, cart = false } = {}) {
         <nav class="site-nav" aria-label="ניווט ראשי">
           <ul>
             <li><a href="${to('#products')}">המוצרים</a></li>
-            <li><a href="${to('#draw')}">משיכת קלף</a></li>
-            <li><a href="${to('#reviews')}">חוות דעת</a></li>
+            <li><a href="${to('#draw')}">קבלת מסר אישי</a></li>
+            <li><a href="${to('#reviews')}">ממליצות</a></li>
             <li><a href="${to('#about')}">על ${CONFIG.OWNER_NAME}</a></li>
             <li><a href="${to('#faq')}">שאלות</a></li>
           </ul>
@@ -44,7 +44,7 @@ export function renderChrome({ home = false, cart = false } = {}) {
         <h2>החנות</h2>
         <ul>
           <li><a href="${to('#products')}">המוצרים</a></li>
-          <li><a href="${to('#draw')}">משיכת קלף</a></li>
+          <li><a href="${to('#draw')}">קבלת מסר אישי</a></li>
           <li><a href="${to('#faq')}">שאלות נפוצות</a></li>
         </ul>
       </div>

@@ -10,7 +10,7 @@ export function renderReviews(reviews) {
     <li>
       <figure class="review reveal">
         <blockquote>${esc(r.text)}</blockquote>
-        <figcaption>לקוחה מרוצה</figcaption>
+        <figcaption><strong>${esc(r.name)}</strong>${r.role ? `<span>${esc(r.role)}</span>` : ''}</figcaption>
       </figure>
     </li>`).join('');
 }

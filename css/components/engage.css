@@ -36,7 +36,9 @@
 .review{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius-m);padding:var(--sp-5);margin:0;position:relative;box-shadow:var(--shadow-soft)}
 .review::before{content:"”";position:absolute;inset-block-start:-.1rem;inset-inline-start:var(--sp-4);font-family:var(--font-display);font-size:5rem;line-height:1;color:var(--c-gold-bright);opacity:.5}
 .review blockquote{margin:var(--sp-4) 0 var(--sp-3);font-size:1.1rem;line-height:1.75}
-.review figcaption{font-weight:800;color:var(--c-gold);font-size:var(--fs-sm)}
+.review figcaption{color:var(--c-gold);font-size:var(--fs-sm)}
+.review figcaption strong{font-weight:800;display:block}
+.review figcaption span{color:var(--c-ink-soft);font-weight:500}
 .reviews__note{text-align:center;margin-top:var(--sp-5);color:var(--c-ink-soft);font-size:var(--fs-sm)}
 
 @media(max-width:600px){.draw__deck{gap:var(--sp-3)}.flip__back{font-size:.95rem}.quiz__box{padding:var(--sp-5)}}

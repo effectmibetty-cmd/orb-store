@@ -2,7 +2,7 @@
  * pricing.js — חישוב מחירים, הנחה ומשלוח. פונקציה טהורה (בלי DOM), קלה לבדיקה.
  *
  * כללים:
- *  1. המוצר הראשון בעגלה במחיר מלא.
+ *  1. המוצר היקר ביותר בעגלה במחיר מלא.
  *  2. כל מוצר נוסף ושונה מקבל 20% הנחה (חוץ מהערכה, שכבר מוזלת).
  *  3. משלוח חינם כשהסכום אחרי הנחות מגיע ל-FREE_SHIPPING_FROM, אחרת SHIPPING_FEE.
  */
@@ -13,10 +13,13 @@ import { CONFIG } from '../config.js';
  * @param {object[]} products               רשימת המוצרים
  */
 export function calcCart(items, products) {
-  const lines = items
-    .map((item, index) => {
-      const product = products.find((p) => p.id === item.id);
-      if (!product) return null;
+  // המוצר היקר ביותר במחיר מלא, כך שסכום ההזמנה קבוע לכל צירוף מוצרים (נדרש לקישורי התשלום)
+  const ordered = items
+    .map((item) => ({ item, product: products.find((p) => p.id === item.id) }))
+    .filter((x) => x.product)
+    .sort((a, b) => b.product.price - a.product.price);
+  const lines = ordered
+    .map(({ item, product }, index) => {
       const discounted = index > 0 && !product.bundle;
       const unit = discounted ? product.price * (1 - CONFIG.UPSELL_DISCOUNT) : product.price;
       return { product, qty: item.qty, discounted, unit, total: unit * item.qty, full: product.price * item.qty };

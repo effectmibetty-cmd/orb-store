@@ -25,6 +25,14 @@ async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
+/** קישור תשלום ייעודי לצירוף המוצרים שבעגלה, אם קיים וסכומו תואם. אחרת null */
+function comboLink(summary) {
+  if (summary.lines.some((l) => l.qty !== 1)) return null;
+  const key = summary.lines.map((l) => l.product.id).sort().join('+');
+  const combo = CONFIG.COMBO_PAY[key];
+  return combo && combo.url && combo.total === summary.total ? combo.url : null;
+}
+
 export function initCheckout() {
   const dialog = $('#pay-dialog');
   const body = $('#pay-dialog-body');
@@ -48,6 +56,9 @@ export function initCheckout() {
     const single = summary.lines.length === 1;
 
     if (CONFIG.PAYMENT_MODE === 'demo') { window.location.href = 'thanks.html'; return; }
+    // צירוף מוצרים שיש לו דף תשלום ייעודי (הסכום כולל הנחה ומשלוח): ישר לתשלום, בלי קופון
+    const combo = comboLink(summary);
+    if (combo) { window.location.href = combo; return; }
     // Grow לא יכול לחייב משלוח לפי סכום, ולכן בוחרים דף תשלום עם או בלי משלוח לפי סכום ההזמנה
     const free = summary.freeShipping;
     const allPage = free && CONFIG.ALL_PRODUCTS_PAY_FREE ? CONFIG.ALL_PRODUCTS_PAY_FREE : CONFIG.ALL_PRODUCTS_PAY;
