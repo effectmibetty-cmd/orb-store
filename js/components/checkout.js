@@ -3,7 +3,7 @@
  *
  * האתר לא אוסף פרטים אישיים ולא מבצע חיוב בעצמו. התשלום, הכתובת והמשלוח
  * מתבצעים בדף הסליקה המאובטח של Grow. כאן רק מחליטים לאן להעביר:
- *  - מוצר אחד, כמות 1, בלי קופון: ישר לקישור התשלום של המוצר.
+ *  - מוצר אחד, כמות 1: לדף התשלום של המוצר. עם קופון מוצג קודם חלון עם הקוד.
  *  - אחרת: חלון הוראות, ואז לדף "כל המוצרים" (עם או בלי משלוח לפי סכום ההזמנה).
  *  - הערכה משולמת בקישור משלה (שדה pay שלה ב-products.json).
  */
@@ -54,10 +54,20 @@ export function initCheckout() {
     const free = summary.freeShipping;
     const useCoupon = cart.coupon && others.length > 0;
 
-    // מוצר אחד בלי קופון: ישר לדף שלו
+    const couponBox = `
+      <div class="coupon-box">
+        הזיני בעמוד התשלום את קוד הקופון:
+        <strong dir="ltr">${esc(CONFIG.COUPON_CODE)}</strong>
+        <button type="button" class="btn btn--ghost" id="copy-coupon">העתקת הקוד</button>
+      </div>`;
+
+    // מוצר אחד: לדף של אותו מוצר. עם קופון עוצרים בחלון קצר כדי שלא תשכח להזין אותו
     const [first] = summary.lines;
-    if (summary.lines.length === 1 && first.qty === 1 && !useCoupon && first.product.pay) {
-      window.location.href = first.product.pay;
+    if (summary.lines.length === 1 && first.qty === 1 && first.product.pay) {
+      if (!useCoupon) { window.location.href = first.product.pay; return; }
+      body.innerHTML = `<h2 id="pay-dialog-title">עוד צעד קטן לתשלום</h2>${couponBox}${
+        payButton(first.product.pay, 'המשך לתשלום מאובטח')}`;
+      dialog.showModal();
       return;
     }
 
@@ -74,12 +84,7 @@ export function initCheckout() {
     if (others.length) {
       html += `<p>בעמוד התשלום המאובטח תבחרי את:</p>${list(others)}`;
       if (!free) html += `<p>בשדה "משלוח" בחרי <strong>משלוח עד הבית</strong> (${CONFIG.SHIPPING_FEE} ₪) או איסוף עצמי מראשון לציון (חינם).</p>`;
-      if (useCoupon) html += `
-        <div class="coupon-box">
-          הזיני בעמוד התשלום את קוד הקופון:
-          <strong dir="ltr">${esc(CONFIG.COUPON_CODE)}</strong>
-          <button type="button" class="btn btn--ghost" id="copy-coupon">העתקת הקוד</button>
-        </div>`;
+      if (useCoupon) html += couponBox;
       html += payButton(free ? CONFIG.ALL_PRODUCTS_PAY_FREE : CONFIG.ALL_PRODUCTS_PAY, 'המשך לתשלום מאובטח', split);
     }
     body.innerHTML = html;
