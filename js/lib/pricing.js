@@ -2,29 +2,25 @@
  * pricing.js — חישוב מחירים, הנחה ומשלוח. פונקציה טהורה (בלי DOM), קלה לבדיקה.
  *
  * כללים:
- *  1. המוצר היקר ביותר בעגלה במחיר מלא.
- *  2. כל מוצר נוסף ושונה מקבל 20% הנחה (חוץ מהערכה, שכבר מוזלת).
- *  3. משלוח חינם כשהסכום אחרי הנחות מגיע ל-FREE_SHIPPING_FROM, אחרת SHIPPING_FEE.
+ *  1. עם קופון: כל המוצרים מקבלים הנחה, חוץ מהערכה שכבר מוזלת.
+ *  2. משלוח חינם כשהסכום אחרי הנחות מגיע ל-FREE_SHIPPING_FROM, אחרת SHIPPING_FEE.
  */
 import { CONFIG } from '../config.js';
 
 /**
  * @param {{id:string, qty:number}[]} items  פריטי העגלה לפי סדר ההוספה
  * @param {object[]} products               רשימת המוצרים
+ * @param {boolean} [coupon]                האם הופעל קופון
  */
-export function calcCart(items, products) {
-  // המוצר היקר ביותר במחיר מלא, כך שסכום ההזמנה קבוע לכל צירוף מוצרים (נדרש לקישורי התשלום)
-  const ordered = items
+export function calcCart(items, products, coupon = false) {
+  const lines = items
     .map((item) => ({ item, product: products.find((p) => p.id === item.id) }))
     .filter((x) => x.product)
-    .sort((a, b) => b.product.price - a.product.price);
-  const lines = ordered
-    .map(({ item, product }, index) => {
-      const discounted = index > 0 && !product.bundle;
-      const unit = discounted ? product.price * (1 - CONFIG.UPSELL_DISCOUNT) : product.price;
+    .map(({ item, product }) => {
+      const discounted = coupon && !product.bundle;
+      const unit = discounted ? product.price * (1 - CONFIG.COUPON_RATE) : product.price;
       return { product, qty: item.qty, discounted, unit, total: unit * item.qty, full: product.price * item.qty };
-    })
-    .filter(Boolean);
+    });
 
   const fullTotal = lines.reduce((sum, l) => sum + l.full, 0);
   const subtotal = lines.reduce((sum, l) => sum + l.total, 0);

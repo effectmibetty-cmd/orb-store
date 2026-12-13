@@ -6,7 +6,9 @@ import { CONFIG } from '../config.js';
 import { storage } from '../lib/storage.js';
 
 let items = storage.get(CONFIG.KEYS.cart, []); // [{ id, qty }]
+let coupon = storage.get(CONFIG.KEYS.coupon, false) === true;
 const listeners = new Set();
+const KIT_PARTS = ['book', 'emuna', 'cards', 'ring'];
 
 /** שומר ומודיע לכל המנויים */
 function commit() {
@@ -16,12 +18,41 @@ function commit() {
 
 export const cart = {
   get items() { return items; },
+  get coupon() { return coupon; },
 
-  /** מוסיף יחידה אחת של מוצר */
+  /** מפעיל קופון. מחזיר false אם הקוד שגוי */
+  applyCoupon(code) {
+    if (String(code).trim().toUpperCase() !== CONFIG.COUPON_CODE) return false;
+    coupon = true;
+    storage.set(CONFIG.KEYS.coupon, true);
+    commit();
+    return true;
+  },
+
+  removeCoupon() {
+    coupon = false;
+    storage.set(CONFIG.KEYS.coupon, false);
+    commit();
+  },
+
+  /**
+   * מוסיף יחידה אחת של מוצר.
+   * שני הספרים + קלפים + טבעת הם בדיוק ערכת האור שבי, ולכן כשהרביעי נוסף הם מוחלפים בערכה.
+   * מחזיר true אם הוחלפו בערכה.
+   */
   add(id) {
     const line = items.find((i) => i.id === id);
     line ? line.qty++ : items.push({ id, qty: 1 });
+    const upgrade = KIT_PARTS.every((p) => items.some((i) => i.id === p));
+    if (upgrade) {
+      items = items
+        .map((i) => (KIT_PARTS.includes(i.id) ? { ...i, qty: i.qty - 1 } : i))
+        .filter((i) => i.qty > 0);
+      const kit = items.find((i) => i.id === 'kit');
+      kit ? kit.qty++ : items.push({ id: 'kit', qty: 1 });
+    }
     commit();
+    return upgrade;
   },
 
   /** משנה כמות (delta של 1 או -1). כמות 0 מסירה את השורה */

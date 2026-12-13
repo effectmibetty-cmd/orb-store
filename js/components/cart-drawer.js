@@ -1,6 +1,6 @@
 /**
  * cart-drawer.js — מגירת העגלה: שורות מוצר, כמויות, פס משלוח חינם,
- * הצעת ההנחה של 20% (מוצגת רק כאן), סיכום ואישור תנאים לפני תשלום.
+ * שדה קופון, מוצרים נוספים, סיכום ואישור תנאים לפני תשלום.
  */
 import { CONFIG } from '../config.js';
 import { $, esc, money } from '../lib/dom.js';
@@ -24,14 +24,14 @@ export function initCartDrawer(products, onCheckout) {
   /** מצייר את תוכן העגלה לפי המצב הנוכחי */
   function render() {
     const termsWasChecked = Boolean($('#terms-ok')?.checked); // לשמור סימון בין רינדורים
-    const c = calcCart(cart.items, products);
+    const c = calcCart(cart.items, products, cart.coupon);
     updateCartButton(c.count);
 
     if (!c.count) {
       body.innerHTML = `
         <div class="cart-empty">
           <h3>העגלה שלך ריקה</h3>
-          <p>בחרי מוצר ראשון, ובעגלה נציע לך עוד מוצרים בהנחה.</p>
+          <p>בחרי את המוצר שמדבר אלייך.</p>
           <button type="button" class="btn btn--primary" data-close>לבחירת מוצר</button>
         </div>`;
       foot.hidden = true;
@@ -52,7 +52,7 @@ export function initCartDrawer(products, onCheckout) {
         <div>
           <span class="cart-line__name">${esc(l.product.name)}</span>
           <span class="cart-line__price">${money(l.unit)}${l.discounted ? `<s>${money(l.product.price)}</s>` : ''}</span>
-          ${l.discounted ? `<span class="cart-line__disc"> הנחה 20%</span>` : ''}
+          ${l.discounted ? `<span class="cart-line__disc"> הנחה ${CONFIG.COUPON_RATE * 100}%</span>` : ''}
           <div class="qty">
             <button type="button" data-qty="-1" data-id="${l.product.id}" aria-label="הפחתת כמות של ${esc(l.product.name)}">−</button>
             <output aria-label="כמות">${l.qty}</output>
@@ -62,28 +62,36 @@ export function initCartDrawer(products, onCheckout) {
         <button type="button" class="cart-line__remove" data-remove="${l.product.id}" aria-label="הסרת ${esc(l.product.name)} מהעגלה">✕</button>
       </li>`).join('');
 
-    // הצעת ההנחה: רק מוצרים שעוד לא בעגלה, ולא הערכה (כבר מוזלת)
+    const couponBox = cart.coupon
+      ? `<p class="coupon-row is-on">קופון <strong>${esc(CONFIG.COUPON_CODE)}</strong> הופעל. הזיני אותו גם בדף התשלום.
+           <button type="button" data-coupon-remove>הסרה</button></p>`
+      : `<form class="coupon-row" id="coupon-form">
+           <label for="coupon-input">קוד קופון</label>
+           <input id="coupon-input" autocomplete="off" dir="ltr">
+           <button type="submit">הפעלה</button>
+           <span class="field-error" id="coupon-error" role="alert" hidden>הקוד לא תקין.</span>
+         </form>`;
+
     const offers = products.filter((p) => !p.bundle && !cart.has(p.id));
     const upsell = offers.length ? `
       <section class="upsell" aria-labelledby="upsell-title">
-        <h3 id="upsell-title">הנחה של 20% על מוצר נוסף</h3>
-        <p>בגלל שכבר בחרת מוצר מאיתנו, שאר המוצרים ב־20% הנחה:</p>
+        <h3 id="upsell-title">אולי יתאים לך גם</h3>
         <ul>${offers.map((p) => `
           <li>
             <img src="${p.image}" alt="" width="52" height="52">
             <div><strong>${esc(p.name)}</strong>
-              <div class="price">${money(p.price * (1 - CONFIG.UPSELL_DISCOUNT))}<s>${money(p.price)}</s></div></div>
-            <button type="button" data-offer="${p.id}" aria-label="הוספת ${esc(p.name)} בהנחה">הוסיפי</button>
+              <div class="price">${cart.coupon ? `${money(p.price * (1 - CONFIG.COUPON_RATE))}<s>${money(p.price)}</s>` : money(p.price)}</div></div>
+            <button type="button" data-offer="${p.id}" aria-label="הוספת ${esc(p.name)}">הוסיפי</button>
           </li>`).join('')}
         </ul>
       </section>` : '';
 
-    body.innerHTML = `${progress}<ul class="cart-lines">${lines}</ul>${upsell}`;
+    body.innerHTML = `${progress}<ul class="cart-lines">${lines}</ul>${couponBox}${upsell}`;
 
     foot.innerHTML = `
       <div class="totals">
         <div><span>סכום ביניים</span><span>${money(c.fullTotal)}</span></div>
-        ${c.discount ? `<div class="is-save"><span>הנחת מוצרים נוספים</span><span>−${money(c.discount)}</span></div>` : ''}
+        ${c.discount ? `<div class="is-save"><span>הנחת קופון</span><span>−${money(c.discount)}</span></div>` : ''}
         <div><span>משלוח</span><span>${c.freeShipping ? 'חינם' : money(c.shipping)}</span></div>
         <div class="is-total"><span>סה״כ לתשלום</span><span>${money(c.total)}</span></div>
       </div>
@@ -110,15 +118,24 @@ export function initCartDrawer(products, onCheckout) {
     const rm = t.closest('[data-remove]');
     if (rm) return cart.remove(rm.dataset.remove);
     const offer = t.closest('[data-offer]');
-    if (offer) { cart.add(offer.dataset.offer); return showToast('נוסף לעגלה בהנחה'); }
+    if (offer) {
+      const upgraded = cart.add(offer.dataset.offer);
+      return showToast(upgraded ? 'הוחלפו בערכת האור שבי המלאה: קלף תפילה במתנה' : 'נוסף לעגלה');
+    }
+    if (t.closest('[data-coupon-remove]')) return cart.removeCoupon();
     if (t.closest('#go-pay')) {
       const ok = $('#terms-ok');
       const err = $('#terms-error');
       if (!ok.checked) { err.hidden = false; ok.focus(); return; }
       err.hidden = true;
       dialog.close();
-      onCheckout(calcCart(cart.items, products));
+      onCheckout(calcCart(cart.items, products, cart.coupon));
     }
+  });
+  dialog.addEventListener('submit', (e) => {
+    if (e.target.id !== 'coupon-form') return;
+    e.preventDefault();
+    if (!cart.applyCoupon($('#coupon-input').value)) $('#coupon-error').hidden = false;
   });
   dialog.addEventListener('change', (e) => { if (e.target.id === 'terms-ok') $('#terms-error').hidden = true; });
 

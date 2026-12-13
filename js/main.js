@@ -14,6 +14,7 @@ import { initQuiz } from './components/quiz.js';
 import { renderReviews } from './components/reviews.js';
 import { initCookieBanner } from './components/cookie-banner.js';
 import { initReveal } from './components/reveal.js';
+import { initPromoPopup } from './components/promo-popup.js';
 import { whatsappUrl } from './config.js';
 
 document.documentElement.classList.add('js');
@@ -34,8 +35,8 @@ try {
 
   /** מוסיף מוצר לעגלה, עם משוב ויזואלי והודעה לקורא מסך */
   function addProduct(id, button) {
-    cart.add(id);
-    drawer.notifyAdded(products.find((p) => p.id === id).name);
+    const upgraded = cart.add(id);
+    drawer.notifyAdded(upgraded ? 'ערכת האור שבי המלאה (שני הספרים, הקלפים והטבעת, עם קלף תפילה)' : products.find((p) => p.id === id).name);
     if (button) {
       const original = button.innerHTML;
       button.textContent = 'נוסף ✓';
@@ -60,3 +61,4 @@ try {
 // קישורים בתוך העמוד שתלויים בהגדרות
 $('#wa-link')?.setAttribute('href', whatsappUrl());
 initReveal();
+initPromoPopup();

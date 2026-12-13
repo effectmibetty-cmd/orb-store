@@ -36,3 +36,10 @@
   .bundle,.about .wrap{grid-template-columns:1fr}
   .bundle{padding:var(--sp-5)}
 }
+
+/* מחירים: פונט נקי וברור (Heebo), ספרות ברוחב אחיד */
+.price,.cart-line__price,.totals span:last-child,.order-sum{font-family:var(--font-body);font-variant-numeric:lining-nums tabular-nums}
+.price{font-weight:800;font-size:2rem;letter-spacing:.01em}
+.price s{font-weight:400}
+.bundle .price{font-size:2.6rem}
+.upsell .price{font-size:1.3rem}

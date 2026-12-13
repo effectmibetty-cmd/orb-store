@@ -14,7 +14,7 @@
 
 .faq{max-width:780px;margin-inline:auto}
 .faq details{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius-m);padding:var(--sp-4) var(--sp-5);margin-bottom:var(--sp-3)}
-.faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--sp-3);min-height:32px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--sp-3);min-height:48px;align-items:center}
 .faq summary::after{content:"+";color:var(--c-rose);font-size:1.6rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:var(--sp-3) 0 0;color:var(--c-ink-soft)}

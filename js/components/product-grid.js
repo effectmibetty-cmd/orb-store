@@ -45,8 +45,10 @@ export function renderBundle(kit, { onAdd, onDetails }) {
       <p>${esc(kit.long[0])}</p>
       <ul>
         <li>הספר "המפתח למנוחת הלב"</li>
+        <li>הספר "חיה באמונה"</li>
         <li>קלפי האור שבי</li>
-        <li>מחברת רשימות מעוצבת</li>
+        <li>טבעת "גם זה יעבור"</li>
+        <li>קלף תפילה</li>
         <li>משלוח חינם לכל הארץ</li>
       </ul>
       <div class="bundle__row">

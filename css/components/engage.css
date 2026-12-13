@@ -25,7 +25,7 @@
 .quiz__opt{display:flex;gap:var(--sp-3);align-items:center;padding:.75rem 1rem;border:2px solid var(--c-line);border-radius:var(--radius-m);margin-bottom:var(--sp-2);cursor:pointer;transition:border-color .2s,background .2s}
 .quiz__opt:hover{border-color:var(--c-rose-bright)}
 .quiz__opt:has(input:checked){border-color:var(--c-rose);background:var(--c-blush)}
-.quiz__opt input{width:20px;height:20px;accent-color:var(--c-rose);flex:none}
+.quiz__opt input{width:26px;height:26px;accent-color:var(--c-rose);flex:none}
 .quiz__result{margin-top:var(--sp-5);padding:var(--sp-5);background:var(--c-blush);border-radius:var(--radius-m)}
 .quiz__result[hidden]{display:none}
 .quiz__result h3{margin-bottom:var(--sp-2)}
@@ -42,3 +42,12 @@
 .reviews__note{text-align:center;margin-top:var(--sp-5);color:var(--c-ink-soft);font-size:var(--fs-sm)}
 
 @media(max-width:600px){.draw__deck{gap:var(--sp-3)}.flip__back{font-size:.95rem}.quiz__box{padding:var(--sp-5)}}
+
+/* שאלון הבחירה: כתב קטן מוגדל לקריאה נוחה */
+#quiz .eyebrow{font-size:1.45rem;letter-spacing:.02em}
+.quiz__opt{font-size:1.25rem;line-height:1.5}
+.quiz__progress,.quiz .field-error{font-size:1.1rem}
+#quiz legend{font-size:1.6rem}
+.quiz__result p{font-size:1.2rem}
+.quiz__result p.price{font-size:2.2rem}
+@media(max-width:600px){#quiz .eyebrow{font-size:1.3rem}.quiz__opt{font-size:1.18rem}}

@@ -61,6 +61,7 @@ export function renderChrome({ home = false, cart = false } = {}) {
         <h2>יצירת קשר</h2>
         <address>
           ${CONFIG.BUSINESS_NAME}<br>ח.פ. ${CONFIG.BUSINESS_ID}<br>${CONFIG.BUSINESS_ADDRESS}<br>
+          טלפון (גם בווצאפ): <a href="tel:+${CONFIG.WHATSAPP_NUMBER}" dir="ltr">${CONFIG.PHONE_DISPLAY}</a><br>
           <a href="mailto:${CONFIG.BUSINESS_EMAIL}">${CONFIG.BUSINESS_EMAIL}</a>
         </address>
         <ul style="margin-top:.75rem">
