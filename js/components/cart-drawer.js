@@ -62,8 +62,18 @@ export function initCartDrawer(products, onCheckout) {
         <button type="button" class="cart-line__remove" data-remove="${l.product.id}" aria-label="הסרת ${esc(l.product.name)} מהעגלה">✕</button>
       </li>`).join('');
 
+    const percent = CONFIG.COUPON_RATE * 100;
+    const notice = c.eligible && !cart.coupon
+      ? `<div class="deal-notice" role="status">
+           <p>מגיעה לך <strong>${percent}% הנחה</strong> עם הקוד <strong dir="ltr">${esc(CONFIG.COUPON_CODE)}</strong></p>
+           <button type="button" data-coupon-apply>הפעלת ההנחה</button>
+         </div>`
+      : '';
+
     const couponBox = cart.coupon
-      ? `<p class="coupon-row is-on">קופון <strong>${esc(CONFIG.COUPON_CODE)}</strong> הופעל. הזיני אותו גם בדף התשלום.
+      ? `<p class="coupon-row is-on">קופון <strong>${esc(CONFIG.COUPON_CODE)}</strong> ${c.eligible
+           ? 'הופעל. הזיני אותו גם בדף התשלום.'
+           : `יופעל בקנייה מעל ${CONFIG.COUPON_ABOVE} ₪ (לא כולל את הערכה).`}
            <button type="button" data-coupon-remove>הסרה</button></p>`
       : `<form class="coupon-row" id="coupon-form">
            <label for="coupon-input">קוד קופון</label>
@@ -80,13 +90,13 @@ export function initCartDrawer(products, onCheckout) {
           <li>
             <img src="${p.image}" alt="" width="52" height="52">
             <div><strong>${esc(p.name)}</strong>
-              <div class="price">${cart.coupon ? `${money(p.price * (1 - CONFIG.COUPON_RATE))}<s>${money(p.price)}</s>` : money(p.price)}</div></div>
+              <div class="price">${cart.coupon && c.eligibleTotal + p.price > CONFIG.COUPON_ABOVE ? `${money(p.price * (1 - CONFIG.COUPON_RATE))}<s>${money(p.price)}</s>` : money(p.price)}</div></div>
             <button type="button" data-offer="${p.id}" aria-label="הוספת ${esc(p.name)}">הוסיפי</button>
           </li>`).join('')}
         </ul>
       </section>` : '';
 
-    body.innerHTML = `${progress}<ul class="cart-lines">${lines}</ul>${couponBox}${upsell}`;
+    body.innerHTML = `${notice}${progress}<ul class="cart-lines">${lines}</ul>${couponBox}${upsell}`;
 
     foot.innerHTML = `
       <div class="totals">
@@ -122,6 +132,7 @@ export function initCartDrawer(products, onCheckout) {
       const upgraded = cart.add(offer.dataset.offer);
       return showToast(upgraded ? 'הוחלפו בערכת האור שבי המלאה: קלף תפילה במתנה' : 'נוסף לעגלה');
     }
+    if (t.closest('[data-coupon-apply]')) return cart.applyCoupon(CONFIG.COUPON_CODE);
     if (t.closest('[data-coupon-remove]')) return cart.removeCoupon();
     if (t.closest('#go-pay')) {
       const ok = $('#terms-ok');

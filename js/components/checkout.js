@@ -4,6 +4,7 @@
  * האתר לא אוסף פרטים אישיים ולא מבצע חיוב בעצמו. התשלום, הכתובת והמשלוח
  * מתבצעים בדף הסליקה המאובטח של Grow. כאן רק מחליטים לאן להעביר:
  *  - מוצר אחד, כמות 1: לדף התשלום של המוצר. עם קופון מוצג קודם חלון עם הקוד.
+ *  - כמה מוצרים, אחד מכל סוג: לקישור של השילוב (CONFIG.COMBO_PAY).
  *  - אחרת: חלון הוראות, ואז לדף "כל המוצרים" (עם או בלי משלוח לפי סכום ההזמנה).
  *  - הערכה משולמת בקישור משלה (שדה pay שלה ב-products.json).
  */
@@ -33,7 +34,7 @@ export function initCheckout() {
 
   dialog.addEventListener('click', async (e) => {
     if (e.target === dialog || e.target.closest('[data-close]')) return dialog.close();
-    if (e.target.closest('#copy-coupon') || (cart.coupon && e.target.closest('[data-pay]'))) {
+    if (e.target.closest('#copy-coupon') || (body.querySelector('#copy-coupon') && e.target.closest('[data-pay]'))) {
       const ok = await copyText(CONFIG.COUPON_CODE);
       if (e.target.closest('#copy-coupon')) showToast(ok ? 'הקוד הועתק' : 'סמני והעתיקי את הקוד ידנית');
     }
@@ -52,7 +53,7 @@ export function initCheckout() {
     const kits = summary.lines.filter((l) => l.product.bundle);
     const others = summary.lines.filter((l) => !l.product.bundle);
     const free = summary.freeShipping;
-    const useCoupon = cart.coupon && others.length > 0;
+    const useCoupon = summary.discount > 0;
 
     const couponBox = `
       <div class="coupon-box">
@@ -71,7 +72,18 @@ export function initCheckout() {
       return;
     }
 
-    // כמה "חלקים" לתשלום: הערכה בדף משלה, ושאר המוצרים בדף המשותף
+    // שילוב עם קישור משלו: אין צורך לבחור מוצרים בדף התשלום
+    const comboUrl = others.every((l) => l.qty === 1)
+      && CONFIG.COMBO_PAY[others.map((l) => l.product.id).sort().join('+')];
+    if (!kits.length && comboUrl) {
+      if (!useCoupon) { window.location.href = comboUrl; return; }
+      body.innerHTML = `<h2 id="pay-dialog-title">עוד צעד קטן לתשלום</h2>${couponBox}${
+        payButton(comboUrl, 'המשך לתשלום מאובטח')}`;
+      dialog.showModal();
+      return;
+    }
+
+    // כמה "חלקים" לתשלום: הערכה בדף משלה, ושאר המוצרים בדף נפרד
     const split = kits.length > 0 && others.length > 0;
     let html = `<h2 id="pay-dialog-title">עוד צעד קטן לתשלום</h2>`;
     if (split) html += `<p>הערכה ושאר המוצרים משולמים בשני תשלומים נפרדים.</p>`;
@@ -81,7 +93,10 @@ export function initCheckout() {
         ? payButton(kit.product.pay, 'תשלום על הערכה', split)
         : `<p>להזמנת הערכה כתבי לנו ונשלח לך קישור תשלום.</p>${payButton(whatsappUrl(), 'הזמנת הערכה בווצאפ', true)}`);
     }
-    if (others.length) {
+    const othersFree = others.reduce((sum, l) => sum + l.total, 0) >= CONFIG.FREE_SHIPPING_FROM;
+    if (split && comboUrl && othersFree) {
+      html += list(others) + (useCoupon ? couponBox : '') + payButton(comboUrl, 'תשלום על שאר המוצרים', true);
+    } else if (others.length) {
       html += `<p>בעמוד התשלום המאובטח תבחרי את:</p>${list(others)}`;
       if (!free) html += `<p>בשדה "משלוח" בחרי <strong>משלוח עד הבית</strong> (${CONFIG.SHIPPING_FEE} ₪) או איסוף עצמי מראשון לציון (חינם).</p>`;
       if (useCoupon) html += couponBox;

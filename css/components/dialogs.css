@@ -83,3 +83,7 @@ dialog.promo{width:min(440px,calc(100vw - 2rem));text-align:center}
 .coupon-row.is-on{color:var(--c-ok)}
 .coupon-row .field-error{flex-basis:100%;margin:0}
 #pay-dialog-body .btn--block{margin-bottom:var(--sp-3)}
+
+.deal-notice{background:#fff;border:2px dashed var(--c-gold-bright);border-radius:var(--radius-m);padding:var(--sp-3);text-align:center;margin-bottom:var(--sp-3)}
+.deal-notice p{margin-bottom:var(--sp-2)}
+.deal-notice button{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-pill);background:var(--c-rose);color:#fff;font-weight:800}

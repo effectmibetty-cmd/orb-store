@@ -1,17 +1,21 @@
 /**
- * promo-popup.js — חלון קופון שקופץ בכניסה לאתר (פעם אחת בכל ביקור).
- * הקוד וגובה ההנחה מוגדרים ב-config.js.
+ * promo-popup.js — חלון קופון שקופץ כשהעגלה עוברת את סף ההנחה (פעם אחת בכל ביקור).
+ * הקוד, גובה ההנחה והסף מוגדרים ב-config.js.
  */
 import { CONFIG } from '../config.js';
 import { $ } from '../lib/dom.js';
+import { calcCart } from '../lib/pricing.js';
 import { cart } from '../state/cart.js';
 import { showToast } from './toast.js';
 
-const SEEN = 'orb_promo_seen';
+const SEEN = 'orb_promo10_seen';
 
-export function initPromoPopup() {
+/** @param {object[]} products */
+export function initPromoPopup(products) {
   const dialog = $('#promo-dialog');
   if (!dialog) return;
+  let seen = false;
+  try { seen = Boolean(sessionStorage.getItem(SEEN)); } catch { /* דפדפן בלי אחסון */ }
 
   dialog.addEventListener('click', async (e) => {
     if (e.target === dialog || e.target.closest('[data-close]')) return dialog.close();
@@ -20,14 +24,15 @@ export function initPromoPopup() {
     let copied = true;
     try { await navigator.clipboard.writeText(CONFIG.COUPON_CODE); } catch { copied = false; }
     dialog.close();
-    showToast(copied ? 'הקוד הועתק וההנחה מוצגת בעגלה' : `ההנחה מוצגת בעגלה. הקוד: ${CONFIG.COUPON_CODE}`);
+    showToast(copied ? 'ההנחה הופעלה והקוד הועתק' : `ההנחה הופעלה. הקוד: ${CONFIG.COUPON_CODE}`);
   });
 
-  try {
-    if (sessionStorage.getItem(SEEN)) return;
-    sessionStorage.setItem(SEEN, '1');
-  } catch { /* דפדפן בלי אחסון: מציגים בכל טעינה */ }
-
-  $('#promo-code').textContent = CONFIG.COUPON_CODE;
-  dialog.showModal();
+  cart.subscribe(() => {
+    if (seen || cart.coupon || !calcCart(cart.items, products).eligible) return;
+    seen = true;
+    try { sessionStorage.setItem(SEEN, '1'); } catch { /* מציגים פעם אחת בטעינה */ }
+    $('#promo-code').textContent = CONFIG.COUPON_CODE;
+    // אחרי שאר הפעולות, כדי שהחלון יופיע מעל העגלה אם היא נפתחת עכשיו
+    setTimeout(() => dialog.showModal());
+  });
 }

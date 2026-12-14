@@ -50,6 +50,7 @@ try {
   initCardDraw(sampleCards, (id) => { addProduct(id); drawer.open(); });
   initQuiz(products, (id) => { addProduct(id); drawer.open(); }, (id) => openDetails(id));
   renderReviews(reviews);
+  initPromoPopup(products);
 
   // ---- כפתורי פתיחת עגלה (בכותרת ובכל מקום אחר) ----
   document.addEventListener('click', (e) => { if (e.target.closest('.js-open-cart')) drawer.open(); });
@@ -61,4 +62,3 @@ try {
 // קישורים בתוך העמוד שתלויים בהגדרות
 $('#wa-link')?.setAttribute('href', whatsappUrl());
 initReveal();
-initPromoPopup();
