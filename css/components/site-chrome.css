@@ -4,6 +4,8 @@
    ========================================================== */
 .announce{background:var(--c-ink);color:#fff;text-align:center;font-weight:600;font-size:var(--fs-sm);padding:.5rem var(--sp-4)}
 .announce strong{color:var(--c-gold-soft)}
+/* בלי זה הכותרת הדביקה "כלואה" בתוך העוטף שלה ונעלמת בגלילה, ואיתה כפתור העגלה */
+#site-header{display:contents}
 
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);min-height:68px}
