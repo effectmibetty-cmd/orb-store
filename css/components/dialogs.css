@@ -74,9 +74,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:slide .4s var(-
 @media(max-width:700px){.product-dialog{grid-template-columns:1fr}.product-dialog img{max-width:260px}}
 
 /* ---- קופון ---- */
-dialog.promo{width:min(440px,calc(100vw - 2rem));text-align:center}
-.promo h2{color:var(--c-rose);margin-top:var(--sp-5)}
-.promo__note{font-size:var(--fs-sm);color:var(--c-ink-soft)}
+.coupon-note{margin:var(--sp-3) 0 0;font-weight:700;font-size:var(--fs-sm);text-align:center}
 .coupon-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin-top:var(--sp-4);font-weight:700;font-size:var(--fs-sm)}
 .coupon-row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--c-line);border-radius:var(--radius-s);padding:0 var(--sp-3);font:inherit}
 .coupon-row button{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-pill);background:var(--c-rose);color:#fff;font-weight:800}

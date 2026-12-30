@@ -14,7 +14,6 @@ import { initQuiz } from './components/quiz.js';
 import { renderReviews } from './components/reviews.js';
 import { initCookieBanner } from './components/cookie-banner.js';
 import { initReveal } from './components/reveal.js';
-import { initPromoPopup } from './components/promo-popup.js';
 import { whatsappUrl } from './config.js';
 
 document.documentElement.classList.add('js');
@@ -50,7 +49,6 @@ try {
   initCardDraw(sampleCards, (id) => { addProduct(id); drawer.open(); });
   initQuiz(products, (id) => { addProduct(id); drawer.open(); }, (id) => openDetails(id));
   renderReviews(reviews);
-  initPromoPopup(products);
 
   // ---- כפתורי פתיחת עגלה (בכותרת ובכל מקום אחר) ----
   document.addEventListener('click', (e) => { if (e.target.closest('.js-open-cart')) drawer.open(); });

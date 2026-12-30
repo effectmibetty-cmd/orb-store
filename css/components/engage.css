@@ -43,11 +43,17 @@
 
 @media(max-width:600px){.draw__deck{gap:var(--sp-3)}.flip__back{font-size:.95rem}.quiz__box{padding:var(--sp-5)}}
 
-/* שאלון הבחירה: כתב קטן מוגדל לקריאה נוחה */
-#quiz .eyebrow{font-size:1.45rem;letter-spacing:.02em}
-.quiz__opt{font-size:1.25rem;line-height:1.5}
-.quiz__progress,.quiz .field-error{font-size:1.1rem}
-#quiz legend{font-size:1.6rem}
-.quiz__result p{font-size:1.2rem}
-.quiz__result p.price{font-size:2.2rem}
-@media(max-width:600px){#quiz .eyebrow{font-size:1.3rem}.quiz__opt{font-size:1.18rem}}
+/* שאלון הבחירה: גרסה קומפקטית */
+#quiz h2{font-size:1.6rem}
+#quiz .section-head{margin-bottom:var(--sp-4)}
+.quiz__box{max-width:600px;padding:var(--sp-4)}
+.quiz fieldset{margin-bottom:var(--sp-4)}
+#quiz legend{font-size:1.15rem;margin-bottom:var(--sp-2)}
+.quiz__opt{font-size:1rem;line-height:1.4;padding:.4rem .75rem;margin-bottom:6px;gap:var(--sp-2);border-width:1px}
+.quiz__opt input{width:20px;height:20px}
+.quiz__result p.price{font-size:1.6rem}
+.quiz fieldset{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.quiz legend{float:right;grid-column:1/-1;width:100%}
+.quiz__opt{margin:0}
+@media(max-width:480px){.quiz fieldset{grid-template-columns:1fr}}
+
